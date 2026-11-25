@@ -3,7 +3,7 @@
 
 By default every C++ source and header in the repository is formatted in
 place. Generated/vendored trees (bazel-* symlinks, external/, llvm-project/,
-rigtorp/, toolchain/) are skipped.
+vendored packages such as rigtorp/, toolchain/) are skipped at any depth.
 
 Pass files or directories to limit the run. Explicitly named files are
 formatted regardless of their suffix, which is handy for one-off formatting of

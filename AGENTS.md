@@ -33,7 +33,7 @@ Use `io_uring` as much as possible. Synchronous calls (e.g. `write(2)`) are acce
 - `strij_cc_test` adds `@googletest//:gtest` automatically; **still need explicit `@googletest//:gtest_main`** for the test main.
 - **Target naming convention:** libs → `_lib`, `_interface`, `_impl`, or descriptive suffix (e.g. `dispatcher_impl_lib`, `llhttp_parser_lib`, `command_interface`). Test targets: same as test file without `_test` suffix.
 - **External deps:** `liburing` 2.14 via `configure_make`, `llhttp` 9.4.1 via `cmake`, `yaml_cpp` 0.7.0 via `http_archive` + inline BUILD, `jq` 1.8.2 via `configure_make` (release-dance tarball; `--with-oniguruma=builtin` keeps regex in-tree, `--disable-shared` avoids libtool-LDFLAGS clashes; static output is `libjq.a` + `libonig.a`). Bzlmod: `googletest` 1.17.0, `abseil-cpp` 20260107.1, `protobuf` 33.4, `rules_foreign_cc` 0.15.1.
-- **Vendored third-party:** `rigtorp/SPSCQueue.h` (single-header, `cc_library` named `spsc_queue_lib`).
+- **Vendored third-party:** `third_party/cpp/rigtorp/SPSCQueue.h` (single-header, `cc_library` named `spsc_queue_lib`).
 - **Root BUILD.bazel** builds `liburing`, `libjq`, and `llhttp` via `rules_foreign_cc`. `libjq` (jq 1.8.2) is the compiler-library dep behind the `src/`-internal jq evaluator (`jv_lib`/`jq_evaluator_lib` consume `//:libjq`); it is **not** in the framework graph, so `test/consumer` does not redeclare the `@jq` archive.
 - **Default toolchain:** host compiler (GCC). **Clang toolchain** at `//toolchain:cc_toolchain_for_linux_x86_64` enables ASan/TSan and libc++.
 

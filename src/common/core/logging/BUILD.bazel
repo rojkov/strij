@@ -8,7 +8,7 @@ strij_cc_library(
     deps = [
         "//include/strij/event:completable_interface",
         "//include/strij/event:dispatcher_interface",
-        "//rigtorp:spsc_queue_lib",
+        "//third_party/cpp/rigtorp:spsc_queue_lib",
     ],
 )
 

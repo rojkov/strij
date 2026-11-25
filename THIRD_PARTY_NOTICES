@@ -14,7 +14,7 @@ binaries (or in the Python SDK, where noted). Components marked "test only"
 or "build only" are not part of the shipped runtime binaries.
 
 The versions below correspond to the dependency pins in MODULE.bazel,
-BUILD.bazel, rigtorp/, third_party/, and python/pyproject.toml.
+BUILD.bazel, third_party/, and python/pyproject.toml.
 
 -------------------------------------------------------------------------------
 1. Apache License 2.0 components
@@ -201,7 +201,7 @@ utf8_range (bundled with protobuf) (runtime)
   Copyright (c) 2019 Yibo Cai
   Copyright 2022 Google LLC
 
-SPSCQueue (vendored in rigtorp/SPSCQueue.h) (runtime)
+SPSCQueue (vendored in third_party/cpp/rigtorp/SPSCQueue.h) (runtime)
   Copyright (c) 2020 Erik Rigtorp <erik@rigtorp.se>
 
 The following license text applies to the MIT-licensed components above:
